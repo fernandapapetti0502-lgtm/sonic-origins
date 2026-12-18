@@ -1,0 +1,16 @@
+{
+  "name": "Sonic Origins Plus",
+  "short_name": "Sonic Origins",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0755b8",
+  "theme_color": "#0755b8",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
