@@ -1,0 +1,9 @@
+{
+  "name": "Sonic Origins — Central de Missões",
+  "short_name": "Sonic Origins",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#061638",
+  "theme_color": "#071a42",
+  "description": "Painel de fã com missões e museu."
+}
