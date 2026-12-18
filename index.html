@@ -31,6 +31,15 @@ footer{text-align:center;color:#7199bc;font-size:10px;padding:25px 0 5px}
 @media(min-width:650px){.museum-grid{grid-template-columns:repeat(3,1fr)}.hero{padding:34px 30px}}
 </style>
 </head>
+ <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(reg => console.log("Sonic Origins PWA registrado!", reg))
+      .catch(err => console.error("Erro no PWA:", err));
+  });
+}
+ </script>
 <body><div class="shell">
 <header class="top"><div class="brand">SONIC <span>ORIGINS PLUS</span></div><div class="status">CENTRAL DE FÃ<br><b>MISSÕES • MUSEU • GAME GEAR</b></div></header>
 <section class="hero"><div class="kicker">SEGA CLASSICS COLLECTION</div><h1>Reviva<br>as origens!</h1><p>Central de acompanhamento para Sonic Origins Plus. Complete as missões, registre seus ranks e explore uma galeria de referências visuais oficiais.</p><div class="ringline"><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i></div></section>
