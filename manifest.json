@@ -2,6 +2,7 @@
   "name": "Sonic Origins Plus",
   "short_name": "Sonic Origins",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0755b8",
   "theme_color": "#0755b8",
