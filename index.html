@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071a42">
+<meta name="description" content="Central de missões e museu de fã inspirada em Sonic Origins Plus.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Sonic Origins Plus — Central</title>
+<style>
+:root{--navy:#061638;--blue:#0878df;--cyan:#35d8ff;--gold:#ffcb35;--white:#f4fbff;--muted:#a9c7e6;--panel:#102b58;--line:#2c6194}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1767a8 0,#0a2b59 38%,#040d24 100%);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,select{font:inherit;cursor:pointer}a{color:#86dcff}.shell{max-width:1050px;margin:auto;min-height:100vh;padding:14px 14px 34px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 2px 16px}.brand{font-weight:1000;font-style:italic;letter-spacing:-1.5px;font-size:clamp(24px,6vw,38px);text-shadow:3px 3px 0 #03417e}.brand span{color:var(--gold)}.status{font-size:11px;color:var(--muted);text-align:right}
+.hero{position:relative;overflow:hidden;border:2px solid #48baff;border-radius:22px;padding:24px 20px;background:linear-gradient(115deg,#0753a5ed,#08214def 62%,#123c6c);box-shadow:0 12px 30px #0008}
+.hero:after{content:"";position:absolute;width:220px;height:220px;border:20px solid #ffcf3a55;border-radius:50%;right:-55px;top:-95px;box-shadow:0 0 0 12px #ffcf3a22,0 0 0 30px #ffcf3a11}
+.kicker{color:#8be8ff;font-weight:900;letter-spacing:2px;font-size:11px}.hero h1{margin:5px 0 8px;font-size:clamp(30px,8vw,54px);line-height:.98;font-weight:1000;font-style:italic;text-transform:uppercase;text-shadow:3px 4px 0 #03275c}.hero p{margin:0;color:#d6efff;max-width:570px;font-size:14px}.ringline{display:flex;gap:8px;margin-top:17px;align-items:center}.ring{width:19px;height:19px;border:5px solid var(--gold);border-radius:50%;box-shadow:0 0 10px #ffc52b66}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0}.stat{background:#0c2650;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}.stat strong{display:block;font-size:23px;color:var(--gold)}.stat small{font-size:10px;letter-spacing:1px;color:var(--muted);font-weight:800}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.tab{border:1px solid #367ab0;background:#0c2851;color:#c9e8ff;border-radius:12px;padding:12px 5px;font-weight:900;font-size:12px}.tab.active{background:linear-gradient(#ffdc62,#f6a91e);color:#18294a;border-color:#fff1a8;box-shadow:0 4px 0 #a85d08}
+.section{display:none}.section.active{display:block}.head{display:flex;align-items:end;justify-content:space-between;gap:8px;margin:20px 2px 10px}.head h2{font-size:22px;margin:0;font-style:italic;text-transform:uppercase}.head p{margin:0;color:var(--muted);font-size:11px}
+.progress-wrap{height:10px;background:#03132e;border-radius:20px;overflow:hidden;border:1px solid #32628e;margin:8px 0 15px}.progress{height:100%;width:0;background:linear-gradient(90deg,#1acbff,#ffe05c);transition:width .25s}
+.game-tabs,.museum-tabs,.collection-tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 1px 9px}.pill{flex:none;border:1px solid #367ab0;background:#0b244a;color:#cce8ff;border-radius:20px;padding:8px 12px;font-weight:850;font-size:11px}.pill.active{background:#ffcf42;color:#17284a;border-color:#fff1a8}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}select,.search{background:#071a39;border:1px solid #3975a4;color:#eaf7ff;border-radius:9px;padding:9px;font-size:12px;min-width:0}.search{flex:1;min-width:140px}
+.mission{display:flex;align-items:center;gap:10px;padding:12px;margin:7px 0;background:linear-gradient(100deg,#102e5b,#0a2046);border:1px solid #27588b;border-radius:12px}.mission .info{flex:1;min-width:0}.mission b{display:block;font-size:13px;overflow-wrap:anywhere}.mission small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.mission.done{opacity:.7}.mission.done b{color:#a9d9ff}.grade{width:66px;padding:7px 4px;font-size:11px}
+.museum-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.art{overflow:hidden;background:linear-gradient(145deg,#143966,#091c3d);border:1px solid #32618e;border-radius:14px}.art img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#06142d}.art .meta{padding:10px}.art h3{font-size:13px;margin:0 0 4px}.art p{font-size:10px;color:var(--muted);margin:0 0 7px;line-height:1.4}.art a{font-size:10px;font-weight:800}.label{font-size:9px;color:#082247;background:#77dcff;padding:4px 7px;border-radius:20px;font-weight:1000;display:inline-block;margin-bottom:6px}
+.note{background:#071a39;border:1px dashed #3e79a8;border-radius:12px;padding:12px;color:#b9d7f0;font-size:11px;line-height:1.5;margin:12px 0}.action{border:1px solid #64cfff;background:#0b4b88;color:white;border-radius:10px;padding:9px 12px;font-weight:800;font-size:12px}.action.gold{background:linear-gradient(#ffe06a,#f2a51a);color:#19284a;border-color:#fff0a4}
+footer{text-align:center;color:#7199bc;font-size:10px;padding:25px 0 5px}
+@media(min-width:650px){.museum-grid{grid-template-columns:repeat(3,1fr)}.hero{padding:34px 30px}}
+</style>
+</head>
+<body><div class="shell">
+<header class="top"><div class="brand">SONIC <span>ORIGINS PLUS</span></div><div class="status">CENTRAL DE FÃ<br><b>MISSÕES • MUSEU • GAME GEAR</b></div></header>
+<section class="hero"><div class="kicker">SEGA CLASSICS COLLECTION</div><h1>Reviva<br>as origens!</h1><p>Central de acompanhamento para Sonic Origins Plus. Complete as missões, registre seus ranks e explore uma galeria de referências visuais oficiais.</p><div class="ringline"><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i></div></section>
+<div class="stats"><div class="stat"><strong id="missionCount">0/70</strong><small>MISSÕES CONCLUÍDAS</small></div><div class="stat"><strong id="sRankCount">0</strong><small>RANKS S</small></div><div class="stat"><strong id="totalPercent">0%</strong><small>PROGRESSO</small></div></div>
+<nav class="tabs"><button class="tab active" data-tab="inicio">INÍCIO</button><button class="tab" data-tab="missoes">MISSÕES</button><button class="tab" data-tab="museu">MUSEU</button><button class="tab" data-tab="plus">CONTEÚDO PLUS</button></nav>
+<section id="inicio" class="section active"><div class="head"><h2>Central de operações</h2><p>SEU PROGRESSO</p></div><p style="font-size:13px;color:#c4e1fa">Acompanhe as missões dos quatro jogos principais. Registre a melhor classificação que você conquistou em cada desafio.</p><div class="progress-wrap"><div class="progress" id="mainProgress"></div></div><div class="note"><b>Como funciona:</b> selecione uma missão, marque como concluída e escolha seu melhor rank: C, B, A ou S. O progresso fica salvo neste aparelho.</div><div class="museum-grid">
+<div class="art"><img src="https://origins.sonicthehedgehog.com/image/ss3_640.jpg" alt="Menu de Sonic 3 & Knuckles"><div class="meta"><h3>Sonic 3 & Knuckles</h3><p>Um dos quatro jogos principais incluídos.</p></div></div>
+<div class="art"><img src="https://origins.sonicthehedgehog.com/image/ss11_640.jpg" alt="Amy Rose em fase clássica"><div class="meta"><h3>Amy Rose jogável</h3><p>Personagem incluída na edição Plus.</p></div></div>
+<div class="art"><img src="https://origins.sonicthehedgehog.com/image/ss12_640.jpg" alt="Tela de campeão"><div class="meta"><h3>Desafio clássico</h3><p>Referência visual oficial da coleção.</p></div></div>
+</div></section>
+<section id="missoes" class="section"><div class="head"><h2>Mission mode</h2><p id="missionLabel">0% CONCLUÍDO</p></div><div class="progress-wrap"><div class="progress" id="missionProgress"></div></div><div class="game-tabs" id="gameTabs"></div><div class="filters"><input class="search" id="search" placeholder="Buscar missão..." aria-label="Buscar missão"><select id="statusFilter"><option value="all">Todas</option><option value="todo">Não concluídas</option><option value="done">Concluídas</option><option value="s">Rank S</option></select></div><div id="missionList"></div><div class="note">Os nomes estão no idioma original para facilitar a correspondência com a tela do jogo. Os ranks possíveis são C, B, A e S; o objetivo e as condições exatas aparecem na seleção da missão dentro do jogo.</div></section>
+<section id="museu" class="section"><div class="head"><h2>Museu</h2><p>REFERÊNCIAS VISUAIS</p></div><div class="note">A SEGA organiza o museu do jogo em Áudios, Ilustrações e Filmes, cada um com Coleção Normal e Coleção Premium. A galeria abaixo usa capturas promocionais oficiais hospedadas no site de Sonic Origins como referências visuais — não são uma cópia completa dos itens internos do museu.</div><div class="museum-tabs" id="museumTabs"><button class="pill active" data-kind="illustrations">Ilustrações / Artes</button><button class="pill" data-kind="sounds">Áudios</button><button class="pill" data-kind="movies">Filmes</button></div><div class="museum-grid" id="museumGrid"></div><div class="note">Para consultar a apresentação oficial e as informações do museu: <a href="https://manuals.sega.com/origins/pt/index.html?pid=17" target="_blank" rel="noopener">Manual oficial da SEGA em português</a>. A galeria não reproduz os arquivos internos protegidos do jogo.</div></section>
+<section id="plus" class="section"><div class="head"><h2>Conteúdo Plus</h2><p>EXPANSÃO</p></div><div class="museum-grid">
+<div class="art"><img src="https://origins.sonicthehedgehog.com/image/ss11_640.jpg" alt="Amy em jogo"><div class="meta"><span class="label">PERSONAGEM</span><h3>Amy Rose</h3><p>Jogável nos quatro títulos principais.</p></div></div>
+<div class="art"><img src="https://origins.sonicthehedgehog.com/image/ss22_640.jpg" alt="Knuckles em fase"><div class="meta"><span class="label">PERSONAGEM</span><h3>Knuckles em Sonic CD</h3><p>Knuckles também pode ser escolhido em Sonic CD.</p></div></div>
+<div class="art"><img src="https://origins.sonicthehedgehog.com/image/ss23_640.jpg" alt="Jogo Game Gear"><div class="meta"><span class="label">GAME GEAR</span><h3>12 jogos clássicos</h3><p>Incluídos no pacote de expansão Plus.</p></div></div>
+<div class="art"><img src="https://origins.sonicthehedgehog.com/image/ss24_640.jpg" alt="Sonic em fase"><div class="meta"><span class="label">CONTEÚDO EXTRA</span><h3>Missões Extremas</h3><p>Desafios extras de maior dificuldade.</p></div></div>
+<div class="art"><img src="https://origins.sonicthehedgehog.com/image/ss25_640.jpg" alt="Amy em fase de gelo"><div class="meta"><span class="label">CONTEÚDO EXTRA</span><h3>Conteúdo adicional</h3><p>Mais animações, fundos e músicas.</p></div></div>
+</div><div class="note">O Plus também inclui 12 títulos Game Gear, Modo Espelhado e conteúdo adicional. A lista de títulos pode ser conferida no <a href="https://manuals.sega.com/origins/en/" target="_blank" rel="noopener">manual oficial</a>.</div></section>
+<footer>Projeto de fã não oficial. Sonic, Sonic Origins e personagens são propriedades da SEGA. Imagens externas carregadas do site oficial de Sonic Origins.</footer>
+</div>
+<script>
+const missions=[{"game": "Sonic the Hedgehog", "name": "Caterkiller Swarm", "id": 0}, {"game": "Sonic the Hedgehog", "name": "Twinkle Toes", "id": 1}, {"game": "Sonic the Hedgehog", "name": "Ring Rush", "id": 2}, {"game": "Sonic the Hedgehog", "name": "Ring Challenge 50", "id": 3}, {"game": "Sonic the Hedgehog", "name": "Sonic's Spin Dash Attack!", "id": 4}, {"game": "Sonic the Hedgehog", "name": "Aerial Attack!", "id": 5}, {"game": "Sonic the Hedgehog", "name": "Mercy", "id": 6}, {"game": "Sonic the Hedgehog", "name": "Newtron Swarm!", "id": 7}, {"game": "Sonic the Hedgehog", "name": "0 Ring Challenge", "id": 8}, {"game": "Sonic the Hedgehog", "name": "A Swingin' Good Time", "id": 9}, {"game": "Sonic the Hedgehog", "name": "Thorny Challenge", "id": 10}, {"game": "Sonic the Hedgehog", "name": "Duck and Dive", "id": 11}, {"game": "Sonic the Hedgehog", "name": "Eggman: Fancy Footwork", "id": 12}, {"game": "Sonic the Hedgehog", "name": "0 Ring Challenge Part 2", "id": 13}, {"game": "Sonic the Hedgehog", "name": "The One Ring", "id": 14}, {"game": "Sonic the Hedgehog", "name": "Extreme! Sonic's Spin Dash Attack!", "id": 15}, {"game": "Sonic the Hedgehog", "name": "Extreme! Aerial Attack!", "id": 16}, {"game": "Sonic the Hedgehog", "name": "Extreme! Duck and Dive", "id": 17}, {"game": "Sonic CD", "name": "Time Travel 101", "id": 18}, {"game": "Sonic CD", "name": "Small Stuff", "id": 19}, {"game": "Sonic CD", "name": "True Trajectory", "id": 20}, {"game": "Sonic CD", "name": "Timed Battle ~ Taga-Taga ~", "id": 21}, {"game": "Sonic CD", "name": "Twinkle Toes 2", "id": 22}, {"game": "Sonic CD", "name": "Fast Foes", "id": 23}, {"game": "Sonic CD", "name": "Mercy", "id": 24}, {"game": "Sonic CD", "name": "Timely Technique", "id": 25}, {"game": "Sonic CD", "name": "Take to the Air", "id": 26}, {"game": "Sonic CD", "name": "Reverse Time Traveler Redux", "id": 27}, {"game": "Sonic CD", "name": "Ring Challenge 100", "id": 28}, {"game": "Sonic CD", "name": "Timed Battle 2 ~ Kama-Kama ~", "id": 29}, {"game": "Sonic CD", "name": "Eggman: Speed Up", "id": 30}, {"game": "Sonic CD", "name": "Tough Bluff", "id": 31}, {"game": "Sonic CD", "name": "Gotta Go Fast", "id": 32}, {"game": "Sonic CD", "name": "Extreme! Gotta Go Fast", "id": 33}, {"game": "Sonic CD", "name": "Extreme! Take to the Air", "id": 34}, {"game": "Sonic the Hedgehog 2", "name": "Stinger Swarm!", "id": 35}, {"game": "Sonic the Hedgehog 2", "name": "Bounce House", "id": 36}, {"game": "Sonic the Hedgehog 2", "name": "Seesaw Jump", "id": 37}, {"game": "Sonic the Hedgehog 2", "name": "Pinball Pro", "id": 38}, {"game": "Sonic the Hedgehog 2", "name": "Bullet Hail", "id": 39}, {"game": "Sonic the Hedgehog 2", "name": "Super Sonic Finish", "id": 40}, {"game": "Sonic the Hedgehog 2", "name": "Mercy", "id": 41}, {"game": "Sonic the Hedgehog 2", "name": "Slippery Swim", "id": 42}, {"game": "Sonic the Hedgehog 2", "name": "Tails Doggy Paddle Challenge", "id": 43}, {"game": "Sonic the Hedgehog 2", "name": "Quick Step", "id": 44}, {"game": "Sonic the Hedgehog 2", "name": "Animal Rescue", "id": 45}, {"game": "Sonic the Hedgehog 2", "name": "Tornado Flyby", "id": 46}, {"game": "Sonic the Hedgehog 2", "name": "Eggman: Blue Beam", "id": 47}, {"game": "Sonic the Hedgehog 2", "name": "Bodyguard", "id": 48}, {"game": "Sonic the Hedgehog 2", "name": "The Tough Get Going", "id": 49}, {"game": "Sonic the Hedgehog 2", "name": "Extreme! Super Sonic Finish", "id": 50}, {"game": "Sonic the Hedgehog 2", "name": "Extreme! Tails Doggy Paddle Challenge", "id": 51}, {"game": "Sonic the Hedgehog 2", "name": "Extreme! The Tough Get Going", "id": 52}, {"game": "Sonic 3 & Knuckles", "name": "Timed Battle ~ Batbot ~", "id": 53}, {"game": "Sonic 3 & Knuckles", "name": "Sandy Swim", "id": 54}, {"game": "Sonic 3 & Knuckles", "name": "Knuckles' Climbing Challenge", "id": 55}, {"game": "Sonic 3 & Knuckles", "name": "Ring Vacuum", "id": 56}, {"game": "Sonic 3 & Knuckles", "name": "Animal Rescue!", "id": 57}, {"game": "Sonic 3 & Knuckles", "name": "Tails' Balloon Burst", "id": 58}, {"game": "Sonic 3 & Knuckles", "name": "Mercy", "id": 59}, {"game": "Sonic 3 & Knuckles", "name": "Ring Vacuum 2", "id": 60}, {"game": "Sonic 3 & Knuckles", "name": "Conveyor Belt Challenge", "id": 61}, {"game": "Sonic 3 & Knuckles", "name": "Fireball Dash", "id": 62}, {"game": "Sonic 3 & Knuckles", "name": "Timed Battle ~ RhinoBot ~", "id": 63}, {"game": "Sonic 3 & Knuckles", "name": "Water Shield Challenge", "id": 64}, {"game": "Sonic 3 & Knuckles", "name": "Eggman: Spike Attack", "id": 65}, {"game": "Sonic 3 & Knuckles", "name": "Critical Cargo", "id": 66}, {"game": "Sonic 3 & Knuckles", "name": "Speedy Swim", "id": 67}, {"game": "Sonic 3 & Knuckles", "name": "Extreme! Knuckles' Climbing Challenge", "id": 68}, {"game": "Sonic 3 & Knuckles", "name": "Extreme! Fireball Dash", "id": 69}];
+const games=["Sonic the Hedgehog","Sonic CD","Sonic the Hedgehog 2","Sonic 3 & Knuckles"];
+const gallery={
+ illustrations:[
+  {title:"Sonic 3 & Knuckles — menu",desc:"Captura oficial de tela do jogo.",img:"https://origins.sonicthehedgehog.com/image/ss3_640.jpg",url:"https://origins.sonicthehedgehog.com/?lang=br"},
+  {title:"Amy Rose em ação",desc:"Amy jogável na edição Plus.",img:"https://origins.sonicthehedgehog.com/image/ss11_640.jpg",url:"https://origins.sonicthehedgehog.com/?lang=br"},
+  {title:"Tela de campeão",desc:"Referência visual de gameplay.",img:"https://origins.sonicthehedgehog.com/image/ss12_640.jpg",url:"https://origins.sonicthehedgehog.com/?lang=br"},
+  {title:"Sonic clássico",desc:"Captura promocional oficial.",img:"https://origins.sonicthehedgehog.com/image/ss7_640.jpg",url:"https://origins.sonicthehedgehog.com/?lang=br"},
+  {title:"Fase clássica",desc:"Captura promocional oficial.",img:"https://origins.sonicthehedgehog.com/image/ss24_640.jpg",url:"https://origins.sonicthehedgehog.com/?lang=br"},
+  {title:"Fase de gelo",desc:"Amy em uma das fases.",img:"https://origins.sonicthehedgehog.com/image/ss25_640.jpg",url:"https://origins.sonicthehedgehog.com/?lang=br"},
+  {title:"Knuckles em ação",desc:"Captura promocional oficial.",img:"https://origins.sonicthehedgehog.com/image/ss22_640.jpg",url:"https://origins.sonicthehedgehog.com/?lang=br"},
+  {title:"Cena de jogo",desc:"Captura promocional oficial.",img:"https://origins.sonicthehedgehog.com/image/ss20_640.jpg",url:"https://origins.sonicthehedgehog.com/?lang=br"}
+ ],
+ sounds:[{title:"Coleção de áudios",desc:"O museu oficial inclui músicas e faixas extras. Os arquivos de áudio não são copiados aqui.",img:"https://origins.sonicthehedgehog.com/image/ss3_640.jpg",url:"https://manuals.sega.com/origins/pt/index.html?pid=17"}],
+ movies:[{title:"Animações e filmes",desc:"O museu oficial inclui filmes e animações desbloqueáveis.",img:"https://origins.sonicthehedgehog.com/image/ss7_640.jpg",url:"https://origins.sonicthehedgehog.com/?lang=br"}]
+};
+let progress=JSON.parse(localStorage.getItem("sonicOriginsPlusMissions")||"{}");
+let selectedGame=games[0],museumKind="illustrations";
+function save(){localStorage.setItem("sonicOriginsPlusMissions",JSON.stringify(progress));render();}
+function switchTab(id){document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===id));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+function renderStats(){
+ const done=missions.filter(m=>progress[m.id]?.done).length;
+ const s=missions.filter(m=>progress[m.id]?.rank==="S").length;
+ const pct=Math.round(done/missions.length*100);
+ document.getElementById("missionCount").textContent=done+"/"+missions.length;
+ document.getElementById("sRankCount").textContent=s;
+ document.getElementById("totalPercent").textContent=pct+"%";
+ document.getElementById("mainProgress").style.width=pct+"%";
+ document.getElementById("missionProgress").style.width=pct+"%";
+ document.getElementById("missionLabel").textContent=pct+"% CONCLUÍDO";
+}
+function renderGameTabs(){
+ document.getElementById("gameTabs").innerHTML=games.map(g=>`<button class="pill ${g===selectedGame?"active":""}" onclick='selectGame(${JSON.stringify(g)})'>${g==="Sonic the Hedgehog"?"SONIC 1":g==="Sonic the Hedgehog 2"?"SONIC 2":g==="Sonic CD"?"SONIC CD":"SONIC 3 & KNUCKLES"}</button>`).join("");
+}
+function selectGame(g){selectedGame=g;renderMissions();}
+function renderMissions(){
+ renderGameTabs();
+ const q=document.getElementById("search").value.toLowerCase();
+ const f=document.getElementById("statusFilter").value;
+ const rows=missions.filter(m=>m.game===selectedGame).filter(m=>m.name.toLowerCase().includes(q)).filter(m=>{
+  const p=progress[m.id]||{};
+  if(f==="todo")return !p.done;
+  if(f==="done")return !!p.done;
+  if(f==="s")return p.rank==="S";
+  return true;
+ });
+ document.getElementById("missionList").innerHTML=rows.map(m=>{
+  const p=progress[m.id]||{};
+  return `<div class="mission ${p.done?"done":""}"><input type="checkbox" aria-label="Concluída" ${p.done?"checked":""} onchange="setDone(${m.id},this.checked)"><span class="info"><b>${m.name}</b><small>${m.game}</small></span><select class="grade" aria-label="Melhor rank" onchange="setRank(${m.id},this.value)"><option value="">Rank —</option>${["C","B","A","S"].map(r=>`<option ${p.rank===r?"selected":""} value="${r}">${r}</option>`).join("")}</select></div>`;
+ }).join("")||'<div class="note">Nenhuma missão encontrada com esse filtro.</div>';
+}
+function setDone(id,v){progress[id]=progress[id]||{};progress[id].done=v;if(!v)progress[id].rank="";save();}
+function setRank(id,v){progress[id]=progress[id]||{};progress[id].rank=v;if(v)progress[id].done=true;save();}
+document.getElementById("search").addEventListener("input",renderMissions);
+document.getElementById("statusFilter").addEventListener("change",renderMissions);
+function renderMuseum(){
+ const items=gallery[museumKind];
+ document.getElementById("museumGrid").innerHTML=items.map(x=>`<article class="art"><img loading="lazy" src="${x.img}" alt="${x.title}"><div class="meta"><span class="label">CAPTURA PROMOCIONAL</span><h3>${x.title}</h3><p>${x.desc}</p><a href="${x.url}" target="_blank" rel="noopener">Ver fonte oficial ↗</a></div></article>`).join("");
+}
+document.querySelectorAll("[data-kind]").forEach(b=>b.addEventListener("click",()=>{museumKind=b.dataset.kind;document.querySelectorAll("[data-kind]").forEach(x=>x.classList.toggle("active",x===b));renderMuseum();}));
+function render(){renderStats();renderMissions();renderMuseum();}
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>
